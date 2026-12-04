@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch: {}
 
+permissions:
+  contents: write
+
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -26,3 +29,10 @@ jobs:
         with:
           name: PipPilot-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK as a GitHub Release (direct download link)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk PipPilot.apk
+          gh release delete apk-latest --yes --cleanup-tag || true
+          gh release create apk-latest PipPilot.apk --title "PipPilot Android app" --notes "Debug-signed build of the PipPilot Android app. Install on your phone and enter your PipPilot server address and password." --latest
