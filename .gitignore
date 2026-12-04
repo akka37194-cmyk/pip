@@ -1,0 +1,8 @@
+.env
+state.json
+data_cache/
+reports/
+strategy_book.json
+__pycache__/
+*.pyc
+chart.png

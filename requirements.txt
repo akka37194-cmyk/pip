@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+yfinance
+requests
+anthropic
+numba
+flask
